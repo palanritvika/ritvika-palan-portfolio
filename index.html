@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ritvika Palan — Engineering Manager & Director</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1f3d;
+    --navy-mid: #1a3460;
+    --blue: #2563b0;
+    --blue-light: #3b7dd8;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #f8f5ef;
+    --cream-dark: #ede8df;
+    --text: #1a1a2e;
+    --text-muted: #5a6380;
+    --white: #ffffff;
+    --border: rgba(15,31,61,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(248,245,239,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--navy); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 6rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(59,125,216,0.2) 0%, transparent 70%);
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 4.8rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+
+  .hero-name span {
+    display: block;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.04em;
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+  }
+
+  .hero-divider {
+    width: 48px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 2rem;
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    max-width: 340px;
+  }
+
+  .hero-cta {
+    margin-top: 3rem;
+    display: flex;
+    gap: 1rem;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-outline {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.8);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-right {
+    background: var(--cream-dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 5rem 6rem 4rem;
+    position: relative;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 3rem;
+  }
+
+  .stat-block {
+    background: var(--white);
+    padding: 1.75rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+
+  .stat-block:hover { transform: translateY(-2px); }
+
+  .stat-block::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--gold);
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+  }
+
+  .hero-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .contact-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .contact-item a { color: var(--blue); text-decoration: none; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 5rem; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 400;
+    color: var(--navy);
+    line-height: 1.1;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    margin-left: 1rem;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .about-text p strong {
+    color: var(--navy);
+    font-weight: 500;
+  }
+
+  .about-text p:first-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--navy);
+    line-height: 1.65;
+  }
+
+  .domain-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .domain-item {
+    background: var(--cream);
+    padding: 1.25rem 1.5rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--navy);
+    letter-spacing: 0.02em;
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .domain-item:hover { background: var(--cream-dark); }
+
+  .domain-item::after {
+    content: attr(data-sub);
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    margin-top: 3px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--cream); }
+
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), var(--border));
+  }
+
+  .exp-item {
+    position: relative;
+    padding-left: 2.5rem;
+    padding-bottom: 3.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.5s forwards;
+  }
+
+  .exp-item:nth-child(1) { animation-delay: 0.1s; }
+  .exp-item:nth-child(2) { animation-delay: 0.2s; }
+  .exp-item:nth-child(3) { animation-delay: 0.3s; }
+  .exp-item:nth-child(4) { animation-delay: 0.4s; }
+  .exp-item:nth-child(5) { animation-delay: 0.5s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 8px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--cream);
+    box-shadow: 0 0 0 1px var(--gold);
+  }
+
+  .exp-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+  }
+
+  .exp-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .exp-company {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    margin-left: auto;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .exp-bullets li {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 300;
+  }
+
+  .exp-bullets li strong { color: var(--navy); font-weight: 500; }
+
+  .exp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    background: var(--white);
+  }
+
+  /* ── SKILLS ── */
+  #skills {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  #skills .section-title { color: var(--white); }
+  #skills .section-line { background: rgba(255,255,255,0.1); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .skill-group {
+    background: rgba(255,255,255,0.04);
+    padding: 2rem;
+    border-top: 2px solid transparent;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .skill-group:hover {
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.07);
+  }
+
+  .skill-group-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+  }
+
+  .skill-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .skill-list li {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .skill-list li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+
+  /* ── IMPACT ── */
+  #impact {
+    background: var(--cream-dark);
+  }
+
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--border);
+    margin-bottom: 4rem;
+  }
+
+  .impact-card {
+    background: var(--white);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+
+  .impact-card:hover { transform: translateY(-3px); }
+
+  .impact-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+
+  .impact-card:hover::after { width: 60%; }
+
+  .impact-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.2rem;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .impact-num span {
+    font-size: 1.8rem;
+    color: var(--gold);
+  }
+
+  .impact-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+    max-width: 140px;
+    margin: 0 auto;
+  }
+
+  .awards-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .award-item {
+    border-left: 3px solid var(--gold);
+    padding-left: 1.25rem;
+  }
+
+  .award-title {
+    font-weight: 500;
+    font-size: 0.88rem;
+    color: var(--navy);
+    margin-bottom: 0.25rem;
+  }
+
+  .award-org {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .award-desc {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ── CERTIFICATIONS ── */
+  #certs {
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .cert-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .cert-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--cream);
+    border-left: 3px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  .cert-item:hover { border-color: var(--gold); }
+
+  .cert-icon {
+    width: 32px; height: 32px;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .cert-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 0.2rem;
+  }
+
+  .cert-issuer {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .education-block {
+    padding: 2rem;
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .edu-degree {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+
+  .edu-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .edu-desc {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 3rem 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--white);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Ritvika Palan</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#certs">Education</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Engineering Leadership · Toronto, ON</p>
+    <h1 class="hero-name">
+      Ritvika
+      <span>Palan</span>
+    </h1>
+    <p class="hero-title">
+      Engineering Manager &nbsp;·&nbsp; Director Tech Lead<br>
+      Delivery &amp; Technical Support
+    </p>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">"Building teams that ship at scale — from 14K to 64K clients, from concept to platform reliability."</p>
+    <div class="hero-cta">
+      <a href="mailto:ritvikapalan@gmail.com" class="btn-primary">Get in touch</a>
+      <a href="https://linkedin.com/in/ritvika-p" class="btn-outline" target="_blank">LinkedIn ↗</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-stats">
+      <div class="stat-block">
+        <div class="stat-num">12<span style="font-size:1.4rem;color:var(--gold)">+</span></div>
+        <div class="stat-label">Years leading cross-functional engineering teams</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">$60<span style="font-size:1.4rem;color:var(--gold)">M</span></div>
+        <div class="stat-label">Program budgets managed end-to-end</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">4<span style="font-size:1.4rem;color:var(--gold)">×</span></div>
+        <div class="stat-label">Client base growth driven at RBC (14K → 64K)</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">80<span style="font-size:1.4rem;color:var(--gold)">%</span></div>
+        <div class="stat-label">Brand perception score achieved from 40% baseline</div>
+      </div>
+    </div>
+    <div class="hero-contact">
+      <div class="contact-item"><span class="contact-dot"></span>Toronto, Ontario, Canada</div>
+      <div class="contact-item"><span class="contact-dot"></span><a href="mailto:ritvikapalan@gmail.com">ritvikapalan@gmail.com</a></div>
+      <div class="contact-item"><span class="contact-dot"></span>647-971-5911</div>
+      <div class="contact-item"><span class="contact-dot"></span><a href="https://linkedin.com/in/ritvika-p" target="_blank">linkedin.com/in/ritvika-p</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-left">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About Me</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-text reveal">
+      <p>Results-driven engineering leader with 12+ years of experience building and scaling cross-functional teams across Banking, Insurance, Healthcare, Media, and Retail — translating complex technical delivery into measurable business outcomes.</p>
+      <p>Currently at <strong>Manulife</strong>, building a dedicated Delivery &amp; Technical Support (DTS) team for the Group Benefits Experience platform. Previously at <strong>RBC</strong> as Director Tech Lead, where I managed programs worth $40M–$60M and helped scale the client base from 14,000 to 64,000.</p>
+      <p>My approach combines <strong>deep Agile/SAFe expertise</strong> with strong people leadership — mentoring engineers, defining technical roadmaps, governing CI/CD pipelines, and driving platform reliability. I integrate AI tools like GitHub Copilot and Claude into day-to-day delivery to accelerate team performance.</p>
+      <p>Fluent in cloud infrastructure across <strong>GCP, AWS, and Azure</strong>. ITIL certified. PMP in progress.</p>
+    </div>
+  </div>
+
+  <div class="about-right reveal">
+    <div class="section-header">
+      <span class="section-num" style="opacity:0">02</span>
+      <h2 class="section-title" style="font-size:1.2rem;color:var(--text-muted)">Domain Experience</h2>
+    </div>
+    <div class="domain-grid">
+      <div class="domain-item" data-sub="RBC · BMO · Oracle FSSL">Banking &amp; Finance</div>
+      <div class="domain-item" data-sub="Manulife · Group Benefits">Insurance &amp; Health</div>
+      <div class="domain-item" data-sub="Merck · Accenture">Healthcare</div>
+      <div class="domain-item" data-sub="Walt Disney · Capgemini">Media &amp; Entertainment</div>
+      <div class="domain-item" data-sub="P&amp;G · Capgemini">Consumer &amp; Retail</div>
+      <div class="domain-item" data-sub="Capgemini · Accenture">Consulting &amp; PMO</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-role">Engineering Manager</span>
+        <span class="exp-company">Manulife</span>
+        <span class="exp-date">Jan 2024 – Present</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>Lead a multi-squad engineering team; align individual goals with Asset Ownership, Health, and documented OKRs</li>
+        <li>Building a dedicated Delivery &amp; Technical Support (DTS) team for the <strong>GB Experience platform</strong></li>
+        <li>Drive backend project delivery across full SDLC — requirements through production release with quality gates</li>
+        <li>Champion CI/CD pipeline adoption via <strong>GitHub Actions and Jenkins</strong>, reducing deployment lead time</li>
+        <li>Integrate AI tools (GitHub Copilot, Claude, ChatGPT) into engineering workflows for code reviews, documentation, and incident analysis</li>
+        <li>Fluent in cloud infrastructure and deployment across <strong>GCP, AWS, and Azure</strong> — service configurations, environment provisioning, and cross-cloud observability</li>
+        <li>Oversee production support and on-call incident/problem management for all owned assets</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="tag">SAFe</span><span class="tag">CI/CD</span><span class="tag">GCP · AWS · Azure</span><span class="tag">AI Tools</span><span class="tag">ITIL</span><span class="tag">DTS</span>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-role">Director Tech Lead</span>
+        <span class="exp-company">Royal Bank of Canada (RBC)</span>
+        <span class="exp-date">Mar 2021 – Jan 2024</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>Led 3 major programs end-to-end — grew client base from <strong>14,000 to 64,000</strong>, consistently on time and within budget</li>
+        <li>Managed cross-functional teams of 13+ and project budgets of <strong>$40M–$60M</strong> with rigorous scope, risk, and resource governance</li>
+        <li>Drove omnichannel implementation improving brand perception from <strong>40% to 80%</strong> and significantly increasing conversion rates</li>
+        <li>Oversaw full SDLC governance for backend banking services — architecture through UAT, release management, and production monitoring via New Relic and Moogsoft</li>
+        <li>Established regulatory compliance risk identification and mitigation frameworks for digital banking initiatives</li>
+        <li>Leveraged AI productivity tools (GitHub Copilot, Copilot for M365) for technical documentation and sprint retrospective insights</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="tag">$40M–$60M Programs</span><span class="tag">Omnichannel</span><span class="tag">SDLC</span><span class="tag">New Relic</span><span class="tag">Regulatory</span>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-role">Spec II – IC Dev (Tech Lead)</span>
+        <span class="exp-company">Bank of Montreal (BMO / BMO Harris US)</span>
+        <span class="exp-date">Jan 2018 – Mar 2021</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>Led 2 full-cycle projects; created project charters, schedules, risk assessments, and status reports</li>
+        <li>Raised unit test coverage from <strong>10% to 80%</strong>, materially reducing production defects and tech debt</li>
+        <li>Introduced CI/CD pipeline practices using Git and automated build/test frameworks, cutting regression cycle time by <strong>40%</strong></li>
+        <li>Applied Agile Scrum methodologies and tailored delivery approaches to organizational context</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="tag">CI/CD</span><span class="tag">Test Automation</span><span class="tag">Agile Scrum</span><span class="tag">Tech Debt</span>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-role">Consultant / Project Manager</span>
+        <span class="exp-company">Capgemini</span>
+        <span class="exp-date">Jun 2015 – Sep 2017</span>
+      </div>
+      <ul class="exp-bullets">
+        <li><strong>Walt Disney:</strong> Built responsive websites across multiple platforms; led web redesign including wireframes and design mock-ups</li>
+        <li><strong>QMS Application:</strong> Managed a 15-member onshore/offshore team delivering a Quality Management System integrating BI tools</li>
+        <li><strong>Capgram PMO App:</strong> Single-handedly managed project lifecycle; collaborated with UX teams across North America</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="tag">Walt Disney</span><span class="tag">PMO</span><span class="tag">BI Tools</span><span class="tag">Onshore/Offshore</span>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-role">Web Developer Analyst</span>
+        <span class="exp-company">Accenture</span>
+        <span class="exp-date">Jan 2014 – May 2015</span>
+      </div>
+      <ul class="exp-bullets">
+        <li><strong>Merck (Healthcare):</strong> Developed intuitive UIs for web applications; acquired healthcare domain knowledge including pharmaceutical workflows, compliance requirements, and data sensitivity standards</li>
+        <li><strong>P&amp;G:</strong> Ported UI layer to Bootstrap achieving 100% responsive design; created LESS/CSS components for reuse</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="tag">Healthcare Domain</span><span class="tag">Merck</span><span class="tag">P&amp;G</span><span class="tag">Bootstrap</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Skills &amp; Tools</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="skills-grid reveal">
+    <div class="skill-group">
+      <div class="skill-group-title">Leadership &amp; Delivery</div>
+      <ul class="skill-list">
+        <li>Agile / Scrum / SAFe</li>
+        <li>SDLC (full lifecycle)</li>
+        <li>CI/CD Pipeline Delivery</li>
+        <li>Technical Roadmapping</li>
+        <li>Budget &amp; Resource Management</li>
+        <li>Stakeholder Communication</li>
+        <li>Risk &amp; Compliance Management</li>
+        <li>ITIL / Quality Management</li>
+      </ul>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Cloud &amp; Infrastructure</div>
+      <ul class="skill-list">
+        <li>GCP · AWS · Azure</li>
+        <li>GitHub Actions · Jenkins (CI/CD)</li>
+        <li>New Relic · Moogsoft (Observability)</li>
+        <li>Git / SVN</li>
+        <li>NodeJS</li>
+        <li>MySQL</li>
+        <li>DevOps Practices</li>
+      </ul>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">AI Tools</div>
+      <ul class="skill-list">
+        <li>GitHub Copilot</li>
+        <li>Microsoft Copilot (M365)</li>
+        <li>ChatGPT (OpenAI)</li>
+        <li>Claude (Anthropic)</li>
+        <li>Cursor</li>
+      </ul>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Frontend &amp; Frameworks</div>
+      <ul class="skill-list">
+        <li>Angular 14 · NgRx</li>
+        <li>HTML5 · CSS3 · JavaScript</li>
+        <li>Ionic / Cordova</li>
+        <li>Bootstrap · LESS</li>
+        <li>SDL Tridion · Joomla</li>
+      </ul>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">PM &amp; Collaboration Tools</div>
+      <ul class="skill-list">
+        <li>JIRA · Confluence</li>
+        <li>Salesforce</li>
+        <li>Figma · InVision · Mural</li>
+        <li>LucidChart</li>
+      </ul>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Domain Knowledge</div>
+      <ul class="skill-list">
+        <li>Banking &amp; Finance</li>
+        <li>Insurance / Group Benefits</li>
+        <li>Healthcare (Pharma)</li>
+        <li>Media &amp; Entertainment</li>
+        <li>Consumer &amp; Retail</li>
+        <li>Consulting &amp; PMO</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="section-header reveal">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Impact &amp; Recognition</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="impact-grid reveal">
+    <div class="impact-card">
+      <div class="impact-num">64<span>K</span></div>
+      <div class="impact-label">Clients reached from 14K — 4× growth at RBC</div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-num">$60<span>M</span></div>
+      <div class="impact-label">Program budget managed with rigorous governance</div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-num">80<span>%</span></div>
+      <div class="impact-label">Brand perception score achieved from 40% baseline</div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-num">80<span>%</span></div>
+      <div class="impact-label">Unit test coverage raised from 10% at BMO</div>
+    </div>
+  </div>
+
+  <div class="awards-row reveal">
+    <div class="award-item">
+      <div class="award-org">RBC · 2022</div>
+      <div class="award-title">Q4 Award</div>
+      <div class="award-desc">Innovation &amp; supporting tech enhancements in the team</div>
+    </div>
+    <div class="award-item">
+      <div class="award-org">BMO · 2020</div>
+      <div class="award-title">Recognition Award</div>
+      <div class="award-desc">Flexibility and leadership in Test Automation knowledge transfer sessions</div>
+    </div>
+    <div class="award-item">
+      <div class="award-org">Capgemini · 2016</div>
+      <div class="award-title">Spot Award</div>
+      <div class="award-desc">Leading a team and delivering a successful application build</div>
+    </div>
+    <div class="award-item">
+      <div class="award-org">Accenture · 2014</div>
+      <div class="award-title">Appreciation Award</div>
+      <div class="award-desc">Supporting tech enhancements in the team</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS & EDUCATION -->
+<section id="certs">
+  <div>
+    <div class="section-header reveal">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Certifications</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="cert-list reveal">
+      <div class="cert-item">
+        <div class="cert-icon">ITIL</div>
+        <div>
+          <div class="cert-name">ITIL Foundation Certificate</div>
+          <div class="cert-issuer">IT Service Management</div>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">FIN</div>
+        <div>
+          <div class="cert-name">Foundation Program in Finance</div>
+          <div class="cert-issuer">Oracle Financial Software Services Ltd.</div>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">PMP</div>
+        <div>
+          <div class="cert-name">PMP Certification</div>
+          <div class="cert-issuer">In Progress — Project Management Professional</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <div class="section-header">
+      <span class="section-num" style="opacity:0">05</span>
+      <h2 class="section-title" style="font-size:1.2rem;color:var(--text-muted)">Education</h2>
+    </div>
+    <div class="education-block">
+      <div class="edu-degree">Bachelor of Engineering (B.E.)<br>Computer Engineering</div>
+      <div class="edu-meta">2008 – 2011</div>
+      <div class="edu-desc">Foundation in software engineering principles, computer science theory, and systems design — underpinning 12+ years of progressive technical and engineering leadership across global organisations.</div>
+    </div>
+    <div style="margin-top:2rem;padding:1.5rem;background:var(--cream-dark)">
+      <div style="font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem">Languages</div>
+      <div style="font-size:0.9rem;color:var(--text-muted)">English (Proficient) &nbsp;·&nbsp; Hindi (Proficient)</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Ritvika Palan</div>
+  <ul class="footer-links">
+    <li><a href="mailto:ritvikapalan@gmail.com">Email</a></li>
+    <li><a href="https://linkedin.com/in/ritvika-p" target="_blank">LinkedIn</a></li>
+    <li><a href="#hero">Back to top</a></li>
+  </ul>
+  <div class="footer-copy">Toronto, ON · 647-971-5911</div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
